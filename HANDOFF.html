@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aladdin Codex Skills Pack</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5c6773;
+      --line: #d7dde4;
+      --panel: #f7f9fb;
+      --accent: #1f7a8c;
+      --accent-2: #9b5de5;
+      --warn: #a15c00;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.55;
+    }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 22px 56px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+    p { color: var(--muted); }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    }
+    pre {
+      overflow-x: auto;
+      background: #111827;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--panel); }
+    .note {
+      border-left: 4px solid var(--accent);
+      background: var(--panel);
+      padding: 12px 14px;
+      color: var(--ink);
+    }
+    .warn {
+      border-left-color: var(--warn);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Aladdin Codex Skills Pack</h1>
+  <p>给 Windows 上的 MMO 手游策划准备。安装后，Codex 可以用“阿拉丁”作为协作入口，重点处理系统设计、经济、社交、商业化、LiveOps 和 GDD 文档。</p>
+
+  <section>
+    <h2>快速安装</h2>
+    <ol>
+      <li>解压整个目录。</li>
+      <li>在 Windows PowerShell 进入解压后的目录。</li>
+      <li>执行：</li>
+    </ol>
+    <pre>powershell -ExecutionPolicy Bypass -File .\install.ps1</pre>
+    <p>安装后重启 Codex。可把 <code>AGENTS.md</code> 复制到自己的项目根目录，用作阿拉丁人格入口。</p>
+  </section>
+
+  <section>
+    <h2>让 Codex 自己执行</h2>
+    <p>把下面这段发给鑫哥那边的 Codex：</p>
+    <pre>阿拉丁，我 clone 好了。请读取 ALADDIN_ONBOARDING.md，通过问题引导我把本机 Codex 环境部署好；能自动执行的你直接执行，需要账号授权、安装软件、移动旧 Superpowers、网页登录的步骤先问我确认。</pre>
+    <p>首次部署引导在 <code>ALADDIN_ONBOARDING.md</code>，详细步骤参考 <code>CODEX_BOOTSTRAP.md</code>，MCP 和插件边界在 <code>docs/MCP_AND_TOOLS.md</code>。</p>
+  </section>
+
+  <section>
+    <h2>推荐入口</h2>
+    <table>
+      <thead><tr><th>场景</th><th>怎么问</th></tr></thead>
+      <tbody>
+        <tr><td>审 MMO 活动</td><td>阿拉丁，帮我审一下这个新服 14 天活动节奏，会不会伤留存或公平感？</td></tr>
+        <tr><td>写系统文档</td><td>阿拉丁，把这个职业技能组整理成可给程序看的系统文档。</td></tr>
+        <tr><td>拆经济风险</td><td>阿拉丁，按 MMO 经济口径检查这些货币的产出、消耗和通胀风险。</td></tr>
+        <tr><td>做 GDD</td><td>阿拉丁，把这个玩法想法扩成一版 GDD outline。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>包含技能</h2>
+    <p>核心技能包括 <code>aladdin</code>、<code>aladdin-mmo-planner</code>、<code>game-design-theory</code>、<code>game-design-document</code>，以及调查研究、矛盾分析、统筹、迭代、复盘、玩家反馈合成等方法论技能。</p>
+    <p>完整列表见 <code>docs/SELECTED_SKILLS.md</code>。</p>
+  </section>
+
+  <section>
+    <h2>CDP / 浏览器自动化</h2>
+    <p>包里带了 Windows Chrome CDP 辅助脚本。需要网页后台或浏览器自动化时运行：</p>
+    <pre>powershell -ExecutionPolicy Bypass -File .\tools\start-chrome-cdp.ps1</pre>
+    <p>检查端口：</p>
+    <pre>powershell -ExecutionPolicy Bypass -File .\tools\check-cdp.ps1</pre>
+    <p>默认地址是 <code>http://127.0.0.1:9222/json/version</code>，默认使用独立 Chrome 资料目录，不污染日常浏览器。</p>
+  </section>
+
+  <section>
+    <h2>Superpowers 清理</h2>
+    <p>如果鑫哥之前装过 <code>obra/superpowers</code>，Aladdin 安装并验收后可以下线它。先 dry-run：</p>
+    <pre>powershell -ExecutionPolicy Bypass -File .\tools\disable-superpowers-after-aladdin.ps1</pre>
+    <p>确认无误后推荐先移走禁用：</p>
+    <pre>powershell -ExecutionPolicy Bypass -File .\tools\disable-superpowers-after-aladdin.ps1 -Apply</pre>
+    <p>这会把旧 Superpowers skills 移到 <code>.codex\skills-disabled\</code>，需要物理删除时再加 <code>-Permanent</code>。</p>
+  </section>
+
+  <section>
+    <h2>边界</h2>
+    <p class="note warn">本包不包含私人路径、登录态、密钥或个人记忆。若要上传 GitHub，建议使用私有仓库。</p>
+  </section>
+</main>
+</body>
+</html>
