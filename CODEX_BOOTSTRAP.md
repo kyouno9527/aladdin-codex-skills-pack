@@ -43,6 +43,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 $skills = @(
   "aladdin",
   "aladdin-mmo-planner",
+  "aladdin-visual-map",
   "game-design-theory",
   "game-design-document",
   "investigation-first",

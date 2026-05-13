@@ -27,6 +27,7 @@
 
 - `aladdin`: 阿拉丁主工作法，负责知、行、验、结四段式推进。
 - `aladdin-mmo-planner`: MMO 手游系统、经济、社交、商业化、LiveOps 策划入口。
+- `aladdin-visual-map`: 中文可视化图谱、Mermaid、脑图、Canvas、系统关系图。
 - `game-design-theory`: 游戏设计框架、玩家心理、平衡和核心循环。
 - `game-design-document`: GDD、一页案、pitch、系统文档。
 - `investigation-first`: 资料不足时先调查。
@@ -44,3 +45,4 @@
 - “这个养成线太复杂了，帮我找主矛盾和砍法。”
 - “把这段玩法说明整理成 GDD 的系统章节。”
 - “阿拉丁，按知行验结帮我推进这个需求。”
+- “阿拉丁，把这套系统拆成中文可视化图谱。”

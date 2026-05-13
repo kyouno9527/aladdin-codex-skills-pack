@@ -112,8 +112,8 @@
 
   <section>
     <h2>包含技能</h2>
-    <p>核心技能包括 <code>aladdin</code>、<code>aladdin-mmo-planner</code>、<code>game-design-theory</code>、<code>game-design-document</code>，以及调查研究、矛盾分析、统筹、迭代、复盘、玩家反馈合成等方法论技能。</p>
-    <p>完整列表见 <code>docs/SELECTED_SKILLS.md</code>。</p>
+    <p>核心技能包括 <code>aladdin</code>、<code>aladdin-mmo-planner</code>、<code>aladdin-visual-map</code>、<code>game-design-theory</code>、<code>game-design-document</code>，以及调查研究、矛盾分析、统筹、迭代、复盘、玩家反馈合成等方法论技能。</p>
+    <p>完整列表见 <code>docs/SELECTED_SKILLS.md</code>；中文图谱说明见 <code>docs/VISUAL_MAPS.md</code>。</p>
   </section>
 
   <section>
@@ -123,6 +123,13 @@
     <p>检查端口：</p>
     <pre>powershell -ExecutionPolicy Bypass -File .\tools\check-cdp.ps1</pre>
     <p>默认地址是 <code>http://127.0.0.1:9222/json/version</code>，默认使用独立 Chrome 资料目录，不污染日常浏览器。</p>
+  </section>
+
+  <section>
+    <h2>图谱网页</h2>
+    <p>需要像网站一样查看图谱时，让阿拉丁先输出中文 nodes/links JSON，再运行：</p>
+    <pre>node .\tools\build-graph-html.mjs --input .\examples\sample-visual-graph.json --output .\graph.html --title 中文图谱</pre>
+    <p>生成的 <code>graph.html</code> 可以直接用浏览器打开，节点可拖动、可点击查看说明。</p>
   </section>
 
   <section>

@@ -4,6 +4,7 @@
 
 - `aladdin`: 阿拉丁主工作法，负责知、行、验、结四段式推进。
 - `aladdin-mmo-planner`: MMO 手游系统设计、经济、社交、商业化、LiveOps 总入口。
+- `aladdin-visual-map`: 中文可视化图谱、Mermaid、脑图、Canvas、系统关系图。
 - `game-design-theory`: MDA、玩家心理、奖励、平衡、核心循环。
 - `game-design-document`: GDD、一页案、pitch deck、系统文档生成。
 - `mindmap`: 快速把玩法、系统或版本计划拆成脑图。

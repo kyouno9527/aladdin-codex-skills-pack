@@ -57,6 +57,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```text
 %USERPROFILE%\.codex\skills\aladdin
 %USERPROFILE%\.codex\skills\aladdin-mmo-planner
+%USERPROFILE%\.codex\skills\aladdin-visual-map
 %USERPROFILE%\.codex\skills\game-design-theory
 %USERPROFILE%\.codex\skills\game-design-document
 ```

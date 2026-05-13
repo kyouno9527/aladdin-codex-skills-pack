@@ -16,15 +16,18 @@
 
 - `skills/aladdin-mmo-planner`: MMO 手游策划专用入口。
 - `skills/aladdin`: 阿拉丁主工作法，按知、行、验、结推进任务。
+- `skills/aladdin-visual-map`: 中文可视化图谱、Mermaid、脑图、Canvas、系统关系图。
 - `skills/game-design-theory`: 游戏设计理论、MDA、玩家心理、平衡。
 - `skills/game-design-document`: GDD、一页案、pitch deck、系统文档生成。
 - `skills/*`: 调查、矛盾分析、统筹、迭代、复盘、用户反馈、长期推进等方法论技能。
 - `AGENTS.md`: 可复制到项目根目录的“阿拉丁”Codex 人格入口。
 - `ALADDIN_ONBOARDING.md`: clone 后给阿拉丁读的首次部署引导。
 - `docs/PERSONA.md`: 阿拉丁的人格口径，会贫但靠谱。
+- `docs/VISUAL_MAPS.md`: 中文图谱输出指南。
 - `tools/start-chrome-cdp.ps1`: Windows 上启动 Chrome CDP，默认端口 `9222`。
 - `tools/check-cdp.ps1`: 检查 CDP 是否可连。
 - `tools/disable-superpowers-after-aladdin.ps1`: Aladdin 安装成功后，安全下线旧 Superpowers skills。
+- `tools/build-graph-html.mjs`: 把中文 nodes/links JSON 生成可打开的图谱网页。
 
 ## Windows 安装
 
@@ -60,6 +63,16 @@ powershell -ExecutionPolicy Bypass -File .\tools\disable-superpowers-after-aladd
 
 这会移到 `.codex\skills-disabled\...`，不是直接永久删除。确认不需要恢复时，再用 `-Apply -Permanent`。
 
+## 中文图谱网站
+
+如果需要像网页一样查看图谱，先让阿拉丁输出 `graph.json`，再执行：
+
+```powershell
+node .\tools\build-graph-html.mjs --input .\examples\sample-visual-graph.json --output .\graph.html --title 中文图谱
+```
+
+然后用浏览器打开 `graph.html`。
+
 ## 给 Codex 直接执行
 
 如果希望鑫哥那边的 Codex 自己按部就班检查、安装和汇报，把这句发给它：
@@ -80,6 +93,12 @@ powershell -ExecutionPolicy Bypass -File .\tools\disable-superpowers-after-aladd
 
 ```text
 阿拉丁，把这个职业设计整理成可给程序看的系统文档。
+```
+
+或：
+
+```text
+阿拉丁，把这套系统拆成中文可视化图谱，优先 Mermaid。
 ```
 
 ## 注意
